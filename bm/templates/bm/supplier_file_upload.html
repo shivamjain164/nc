@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OCR Application</title>
+</head>
+{% block body %}
+    <header>
+        <h1>Welcome to the OCR Application</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Upload an Image</h2>
+            <form action="{% url 'supplier_file_upload' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <select name = "supplier_name" class="form-select" aria-label="Default select example">
+                    <option selected>Open this select menu</option>
+                    {% for supplier in supplier %}
+                    <option value="{{supplier}}">{{supplier}}</option>
+                    {% endfor %}
+                  
+                </select>
+                
+                <label for="image">Select an image file:</label>
+                <input type="file" name="image"  required>
+                <button type="submit">Upload</button>
+            </form>
+        </section>
+       
+    </main>
+    {% endblock  %}
+    <footer>
+        <p>&copy; Neeta Creations</p>
+    </footer>
+
+</html>

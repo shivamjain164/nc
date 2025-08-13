@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block body %}
+<!-- Example split danger button -->
+
+
+<form class = "form-control" method="post" action="{% url 'view_measurements' %}">
+    {% csrf_token %}
+    
+   
+
+<select class="form-select" aria-label="Default select example" name="customer_selected">
+    <option selected>Select Customer</option>
+    {% for customer in customer %}
+        <option value="{{ customer.id }}">{{ customer.name }}</option>
+    {% empty %}
+        <option value="">No customers available</option>
+    {% endfor %}
+  
+ 
+ 
+</select>
+<hr>
+ <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+{% for client in measurements %}
+    <div class = "container">
+        <div class = "row">
+            <div class = "col-4">
+                <h3>{{client.name_customer}}</h3>
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>    
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.length}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.chest_1}}, {{client.chest_2}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.waist}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.hip}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.teera}}
+            </div>
+            <div class = "col-4">
+                {{client.neck_front}},  {{client.neck_back}}
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.sleeves_length1}}, {{client.sleeves_length2}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.sleeves_mori1}}, {{client.sleeves_mori2}}
+            </div>
+            <div class = "col-4">
+                
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                <h5>Pant Size</h5>
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>    
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.pant_length}}
+            </div>
+            <div class = "col-4">
+              
+            </div>
+        </div>
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.pant_waist}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>    
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.pant_thigh}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>    
+        <hr>
+        <div class = "row">
+            <div class = "col-4">
+                {{client.pant_poncha}}
+            </div>
+            <div class = "col-4">
+            </div>
+        </div>    
+        <hr>
+    </div>  {% comment %} CLosing of container div     {% endcomment %} 
+{% endfor %}
+
+
+{% endblock body %}

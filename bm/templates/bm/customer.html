@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block body %}
+<form method="post" class="form-control" action="{% url 'customer' %}">
+        {% csrf_token %}
+        <div class = "container  text-center">
+            
+        {% for field in form %}
+        
+        <div class="row justify-content-start">
+             <div class="col-2">
+                {{ field.label_tag }}
+            </div>
+            
+            
+          
+            <div class="col-2">
+                {{ field }}
+            </div>
+        </div>    
+        <br>
+
+
+            {% comment %} <div class="form-label"> 
+                <label  class="form-label">{{ field.label_tag }}</label>
+                <input class="form-control">
+                {{ field }}
+                {% if field.help_text %}
+                    <div class="form-control">{{ field.help_text }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                    <div class="invalid-feedback d-block">{{ error }}</div>
+                {% endfor %}
+            </div> {% endcomment %}
+        {% endfor %}
+    </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+{% endblock  %}
